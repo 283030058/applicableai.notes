@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="applicableai.notes：把 Codex、OpenAI API、CC Switch 与 AI 工程化工作流整理成可以立即上手的知识地图。">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta property="og:title" content="applicableai.notes｜AI 应用笔记">
+  <meta property="og:description" content="把 AI 从看懂，变成用得上。Codex、API、CC Switch 与可复用工作流。">
+  <meta property="og:type" content="website">
+  <title>applicableai.notes｜AI 应用笔记</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1d1a'/%3E%3Cpath d='M18 43 30 17h5l12 26h-6l-2.6-6H26l-2.5 6Zm10-11h8l-4-9.5Z' fill='%23f4f0e7'/%3E%3Ccircle cx='49' cy='17' r='5' fill='%23e8623c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (() => {
+      document.documentElement.classList.add("js");
+      try {
+        const saved = localStorage.getItem("applicableai-theme");
+        const dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = saved || (dark ? "dark" : "light");
+      } catch {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-progress></span></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="applicableai.notes 首页">
+        <span class="brand-mark" aria-hidden="true">a<span>i</span></span>
+        <span>applicableai<span class="brand-dot">.notes</span></span>
+      </a>
+
+      <button class="menu-button icon-button" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span class="sr-only">打开导航</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#map">学习地图</a>
+        <a href="#codex">Codex</a>
+        <a href="#api">API</a>
+        <a href="#ccswitch">CC Switch</a>
+        <a href="#workflow">工作流</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <span>搜索笔记</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-button theme-toggle" type="button" aria-label="切换深浅主题" data-theme-toggle>
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4 8.5 8.5 0 1 0 20 15.2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> AI FIELD NOTES · 持续更新</p>
+        <h1>把 AI 从<span class="scribble">看懂</span><br>变成<span class="accent-text">用得上</span>。</h1>
+        <p class="hero-lead">一份面向真实工作的 AI 应用手册。从 Codex 协作、API 接入到 CC Switch 供应商管理，保留那些真正帮你交付结果的知识。</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#map">打开学习地图 <span aria-hidden="true">↘</span></a>
+          <button class="button button-ghost" type="button" data-search-open>快速搜索 <span aria-hidden="true">⌕</span></button>
+        </div>
+        <div class="hero-proof" aria-label="站点内容概览">
+          <div><strong>04</strong><span>核心专题</span></div>
+          <div><strong>20+</strong><span>可操作知识点</span></div>
+          <div><strong>0</strong><span>无效功能堆砌</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-board reveal" aria-label="今日推荐学习路径">
+        <div class="board-top">
+          <span>START HERE</span>
+          <span class="board-status"><i></i> LIVE NOTES</span>
+        </div>
+        <div class="board-window">
+          <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="terminal-comment"># 今天先走一条完整链路</p>
+          <div class="path-step">
+            <span class="path-number">01</span>
+            <div><strong>让 Codex 理解任务</strong><small>上下文 × 约束 × 验收标准</small></div>
+          </div>
+          <div class="path-line" aria-hidden="true"></div>
+          <div class="path-step">
+            <span class="path-number">02</span>
+            <div><strong>用 API 连接产品</strong><small>鉴权 × 请求 × 错误重试</small></div>
+          </div>
+          <div class="path-line" aria-hidden="true"></div>
+          <div class="path-step">
+            <span class="path-number">03</span>
+            <div><strong>用 CC Switch 管配置</strong><small>供应商 × 项目 × 安全边界</small></div>
+          </div>
+          <div class="path-line" aria-hidden="true"></div>
+          <div class="path-step">
+            <span class="path-number">04</span>
+            <div><strong>验证，再交付</strong><small>测试 × 审阅 × 可回滚</small></div>
+          </div>
+        </div>
+        <p class="board-note">核心原则：<strong>先跑通最小闭环，再扩大自动化。</strong></p>
+      </aside>
+    </section>
+
+    <section class="ticker" aria-label="主题关键词">
+      <div class="ticker-track">
+        <span>AGENTS.MD</span><i>✦</i><span>RESPONSES API</span><i>✦</i><span>PROVIDER SWITCHING</span><i>✦</i><span>VERIFICATION</span><i>✦</i><span>CONTEXT ENGINEERING</span><i>✦</i>
+        <span aria-hidden="true">AGENTS.MD</span><i aria-hidden="true">✦</i><span aria-hidden="true">RESPONSES API</span><i aria-hidden="true">✦</i><span aria-hidden="true">PROVIDER SWITCHING</span><i aria-hidden="true">✦</i><span aria-hidden="true">VERIFICATION</span><i aria-hidden="true">✦</i><span aria-hidden="true">CONTEXT ENGINEERING</span><i aria-hidden="true">✦</i>
+      </div>
+    </section>
+
+    <section class="section map-section" id="map">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / LEARNING MAP</p>
+        <h2>先建立地图，再记零散技巧</h2>
+        <p>AI 应用不是单纯的“会写提示词”。它至少包含四层：如何协作、如何接入、如何管理连接、如何稳定交付。</p>
+      </div>
+
+      <div class="map-grid">
+        <a class="map-card map-card-codex reveal" href="#codex">
+          <div class="map-card-top"><span class="card-index">01</span><span class="card-arrow">↗</span></div>
+          <div class="map-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="m14 14 10 10-10 10M27 34h8"/><rect x="4" y="4" width="40" height="40" rx="12"/></svg>
+          </div>
+          <h3>Codex 协作</h3>
+          <p>把任务、上下文、权限和验收标准组织成一次可执行的工作。</p>
+          <ul>
+            <li>任务简报</li><li>AGENTS.md</li><li>验证闭环</li>
+          </ul>
+        </a>
+
+        <a class="map-card map-card-api reveal" href="#api">
+          <div class="map-card-top"><span class="card-index">02</span><span class="card-arrow">↗</span></div>
+          <div class="map-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M15 13 7 24l8 11M33 13l8 11-8 11M28 9l-8 30"/></svg>
+          </div>
+          <h3>API 接入</h3>
+          <p>从一条请求开始，理解鉴权、模型、输入输出与生产级容错。</p>
+          <ul>
+            <li>Responses API</li><li>错误重试</li><li>密钥安全</li>
+          </ul>
+        </a>
+
+        <a class="map-card map-card-switch reveal" href="#ccswitch">
+          <div class="map-card-top"><span class="card-index">03</span><span class="card-arrow">↗</span></div>
+          <div class="map-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M9 16h25l-6-6M39 32H14l6 6"/><circle cx="9" cy="16" r="2.5"/><circle cx="39" cy="32" r="2.5"/></svg>
+          </div>
+          <h3>CC Switch</h3>
+          <p>集中管理 Claude Code、Codex 等工具的供应商配置，并减少手工改文件。</p>
+          <ul>
+            <li>供应商档案</li><li>直连 / 路由</li><li>重启边界</li>
+          </ul>
+        </a>
+
+        <a class="map-card map-card-flow reveal" href="#workflow">
+          <div class="map-card-top"><span class="card-index">04</span><span class="card-arrow">↗</span></div>
+          <div class="map-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M10 12h20M10 24h28M10 36h16"/><circle cx="36" cy="12" r="4"/><circle cx="42" cy="36" r="3"/></svg>
+          </div>
+          <h3>工程化工作流</h3>
+          <p>把 AI 产出放进代码、测试、审查与部署流程，而不是停在聊天窗口。</p>
+          <ul>
+            <li>最小闭环</li><li>质量门禁</li><li>发布回滚</li>
+          </ul>
+        </a>
+      </div>
+    </section>
+
+    <article class="guide-section" id="codex">
+      <div class="guide-shell">
+        <aside class="guide-rail reveal">
+          <p class="eyebrow">02 / CODEX</p>
+          <div class="rail-sticky">
+            <span class="rail-number">01</span>
+            <h2>Codex</h2>
+            <p>不是“自动写代码按钮”，而是一位需要清晰任务、明确权限和可靠验收的协作工程师。</p>
+            <nav class="toc" aria-label="Codex 小节导航">
+              <a href="#codex-mental-model">心智模型</a>
+              <a href="#codex-workflow">五步协作法</a>
+              <a href="#codex-context">上下文分层</a>
+              <a href="#codex-commands">常用入口</a>
+              <a href="#codex-prompt">任务简报模板</a>
+            </nav>
+          </div>
+        </aside>
+
+        <div class="guide-content">
+          <header class="article-head reveal">
+            <div>
+              <span class="article-label">AGENTIC CODING</span>
+              <h2>让 Codex 读懂任务，<br>也让你读懂结果。</h2>
+            </div>
+            <div class="article-meta">
+              <span>阅读约 12 分钟</span>
+              <span>适合：第一次认真使用 Codex</span>
+            </div>
+          </header>
+
+          <section class="article-block reveal" id="codex-mental-model">
+            <div class="block-heading">
+              <span>1.1</span>
+              <h3>先理解它真正擅长什么</h3>
+            </div>
+            <div class="callout callout-key">
+              <span class="callout-tag">KEY IDEA</span>
+              <p>Codex 的基本单位不是“一句回答”，而是<strong>一个在真实工作区中执行、检查并持续修正的任务</strong>。</p>
+            </div>
+            <p>它可以读取项目、修改文件、运行命令、查看测试结果，再根据反馈继续工作。因此，最重要的能力不是背命令，而是把需求转成一份可执行、可验证的任务契约。</p>
+            <div class="choice-grid">
+              <div class="choice">
+                <span>终端工作</span>
+                <h4>CLI</h4>
+                <p>最适合直接操作仓库、批量重构、运行测试与脚本化任务。</p>
+              </div>
+              <div class="choice">
+                <span>边写边改</span>
+                <h4>IDE</h4>
+                <p>适合在编辑器上下文里修改当前文件，并快速查看差异。</p>
+              </div>
+              <div class="choice">
+                <span>桌面协作</span>
+                <h4>Desktop</h4>
+                <p>适合较长任务、规划、审阅和需要在同一工作区持续协作的场景。</p>
+              </div>
+              <div class="choice">
+                <span>自动化</span>
+                <h4>Automation</h4>
+                <p>适合定期检查、提醒、监控与有明确触发条件的工作。</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="article-block reveal" id="codex-workflow">
+            <div class="block-heading">
+              <span>1.2</span>
+              <h3>五步协作法：从模糊需求到可交付结果</h3>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-no">01</span>
+                <div><h4>说清目标与边界</h4><p>目标、范围、不可改动项、硬约束和交付格式必须明确。不要只说“优化一下”。</p></div>
+              </li>
+              <li>
+                <span class="step-no">02</span>
+                <div><h4>先让它调查，再让它动手</h4><p>要求先读项目结构和相关文件，确认现状；复杂任务先给简短计划，再进入实现。</p></div>
+              </li>
+              <li>
+                <span class="step-no">03</span>
+                <div><h4>小步修改，持续验证</h4><p>把任务拆成可以独立检查的阶段。每次改动后运行最相关的测试、构建或静态检查。</p></div>
+              </li>
+              <li>
+                <span class="step-no">04</span>
+                <div><h4>审查差异，而不只看总结</h4><p>检查实际文件、命令输出和视觉结果。总结是导航，diff 与测试才是证据。</p></div>
+              </li>
+              <li>
+                <span class="step-no">05</span>
+                <div><h4>把成功经验固化</h4><p>稳定重复的规范写进 AGENTS.md，稳定重复的流程做成技能或自动化。</p></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="article-block reveal" id="codex-context">
+            <div class="block-heading">
+              <span>1.3</span>
+              <h3>上下文要分层，不要把一切都塞进提示词</h3>
+            </div>
+            <div class="layer-stack">
+              <div class="layer layer-1"><span>当前任务</span><p>这次要做什么、验收标准是什么、哪些文件相关。</p></div>
+              <div class="layer layer-2"><span>仓库规则 · AGENTS.md</span><p>团队命令、代码风格、目录约定、测试方式和禁止事项。</p></div>
+              <div class="layer layer-3"><span>项目配置 · .codex/config.toml</span><p>受信任项目的模型、沙箱、MCP、Hooks 等默认设置。</p></div>
+              <div class="layer layer-4"><span>可复用能力 · Skill / Plugin</span><p>把一套可重复的方法、脚本和参考资料打包给后续任务使用。</p></div>
+              <div class="layer layer-5"><span>外部数据 · MCP / Connector</span><p>通过已授权的连接器访问私有文档、日历、GitHub 等实时数据。</p></div>
+            </div>
+            <div class="callout callout-warn">
+              <span class="callout-tag">选择原则</span>
+              <p>一次性的约束写进当前任务；稳定的团队约定写进 <code>AGENTS.md</code>；可重复的完整流程再升级为技能或插件。优先级越高的规则，应该离当前任务越近。</p>
+            </div>
+            <p>如果使用 API Key，只说明拥有 API 访问能力；它并不自动等于 ChatGPT 订阅、Codex 云端、连接器或账号权限。不同产品面的访问资格需要分别确认。</p>
+          </section>
+
+          <section class="article-block reveal" id="codex-commands">
+            <div class="block-heading">
+              <span>1.4</span>
+              <h3>常用入口与命令，先掌握最小集合</h3>
+            </div>
+            <div class="code-card" data-label="TERMINAL">
+              <div class="code-head"><span>交互式开始</span><button class="copy-button" type="button" data-copy>复制</button></div>
+              <pre><code># 在当前项目启动 Codex
+codex
+
+# 登录或检查账号状态
+codex login
+
+# 恢复最近的会话
+codex resume
+
+# 用非交互模式运行一条明确任务
+codex exec "运行测试并总结失败原因，不要修改文件"</code></pre>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>你在哪里</th><th>推荐做法</th><th>关键提醒</th></tr></thead>
+                <tbody>
+                  <tr><td>新仓库</td><td>先让它调查目录、技术栈和测试命令</td><td>避免默认它知道项目上下文</td></tr>
+                  <tr><td>已有仓库</td><td>补一份简洁的 <code>AGENTS.md</code></td><td>只写长期有效的规则</td></tr>
+                  <tr><td>复杂改动</td><td>先计划，再分阶段实现</td><td>每个阶段都要能独立验证</td></tr>
+                  <tr><td>涉及外部系统</td><td>使用授权连接器或明确凭证</td><td>不要把密钥贴进提示词</td></tr>
+                  <tr><td>高风险操作</td><td>先只读诊断，再请求权限执行</td><td>删除、覆盖和发布要可回滚</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source-note">命令会随版本和运行环境变化。执行 <code>codex --help</code> 或对应子命令的 <code>--help</code> 可获得当前安装版本的真实选项。</p>
+          </section>
+
+          <section class="article-block reveal" id="codex-prompt">
+            <div class="block-heading">
+              <span>1.5</span>
+              <h3>一份好用的任务简报模板</h3>
+            </div>
+            <div class="code-card prompt-card" data-label="TASK BRIEF">
+              <div class="code-head"><span>prompt.md</span><button class="copy-button" type="button" data-copy>复制</button></div>
+              <pre><code>目标：把注册页接入邮件验证流程。
+
+现状：
+- 前端表单在 src/pages/signup.tsx
+- 后端接口在 api/routes/auth.ts
+- 当前只有单元测试，没有端到端测试
+
+约束：
+- 保持现有 UI 风格和 API 兼容
+- 不新增生产依赖，除非先说明理由
+- 所有新逻辑必须有测试
+- 不提交 .env 或任何真实密钥
+
+验收：
+1. 邮箱格式错误时显示行内错误
+2. 成功后 2 秒内出现下一步提示
+3. 单元测试和构建命令通过
+4. 最后汇报修改文件、测试结果和剩余风险
+
+先调查并给出 4 步以内的计划，再开始修改。</code></pre>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <article class="guide-section guide-dark" id="api">
+      <div class="guide-shell">
+        <aside class="guide-rail reveal">
+          <p class="eyebrow">03 / API</p>
+          <div class="rail-sticky">
+            <span class="rail-number">02</span>
+            <h2>API</h2>
+            <p>API 是把模型能力接进产品的地方。你需要同时关心“能不能答对”和“失败时怎么办”。</p>
+            <nav class="toc" aria-label="API 小节导航">
+              <a href="#api-model">请求模型</a>
+              <a href="#api-first-call">第一条请求</a>
+              <a href="#api-reliability">可靠性</a>
+              <a href="#api-safety">安全边界</a>
+            </nav>
+          </div>
+        </aside>
+
+        <div class="guide-content">
+          <header class="article-head reveal">
+            <div>
+              <span class="article-label">BUILD WITH THE API</span>
+              <h2>从一条请求开始，<br>建立一条可靠的链路。</h2>
+            </div>
+            <div class="article-meta">
+              <span>阅读约 10 分钟</span>
+              <span>适合：准备接入模型能力的开发者</span>
+            </div>
+          </header>
+
+          <section class="article-block reveal" id="api-model">
+            <div class="block-heading">
+              <span>2.1</span>
+              <h3>先拆开一次请求</h3>
+            </div>
+            <div class="api-diagram" aria-label="API 请求链路">
+              <div><span>01</span><strong>你的应用</strong><small>构造输入</small></div>
+              <i aria-hidden="true">→</i>
+              <div><span>02</span><strong>鉴权</strong><small>Bearer API Key</small></div>
+              <i aria-hidden="true">→</i>
+              <div><span>03</span><strong>模型</strong><small>推理 / 生成</small></div>
+              <i aria-hidden="true">→</i>
+              <div><span>04</span><strong>响应</strong><small>文本 / 工具调用</small></div>
+            </div>
+            <p>OpenAI API 的推荐起步入口是 Responses API。一个最小请求通常需要：服务端鉴权、模型标识、输入，以及对输出或错误的理解。模型名和可用能力会随账号与官方更新变化，生产代码应通过配置管理，而不是散落在各处。</p>
+            <div class="callout callout-dark">
+              <span class="callout-tag">DISTINCTION</span>
+              <p><strong>Codex 和 API 是两种产品面。</strong>Codex 是编码代理工作流；API 是供应用调用的接口。API Key、订阅和 Codex 权限不是同一件事。</p>
+            </div>
+          </section>
+
+          <section class="article-block reveal" id="api-first-call">
+            <div class="block-heading">
+              <span>2.2</span>
+              <h3>最小可用：cURL 与 Python</h3>
+            </div>
+            <p>先把密钥放进服务端环境变量。以下示例把模型单独配置；请替换成你账号当前可用的模型。</p>
+            <div class="code-card code-on-dark" data-label="CURL">
+              <div class="code-head"><span>request.sh</span><button class="copy-button" type="button" data-copy>复制</button></div>
+              <pre><code>export OPENAI_API_KEY="sk-..."
+export OPENAI_MODEL="YOUR_MODEL"
+
+curl https://api.openai.com/v1/responses \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "'"$OPENAI_MODEL"'",
+    "input": "用三句话解释什么是向量数据库"
+  }'</code></pre>
+            </div>
+            <div class="code-card code-on-dark" data-label="PYTHON">
+              <div class="code-head"><span>main.py</span><button class="copy-button" type="button" data-copy>复制</button></div>
+              <pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+
+response = client.responses.create(
+    model=os.getenv("OPENAI_MODEL", "YOUR_MODEL"),
+    input="用三句话解释什么是向量数据库",
+)
+
+print(response.output_text)</code></pre>
+            </div>
+            <div class="install-line">
+              <span>Python 依赖</span>
+              <code>pip install --upgrade openai</code>
+              <button class="copy-button" type="button" data-copy>复制</button>
+            </div>
+          </section>
+
+          <section class="article-block reveal" id="api-reliability">
+            <div class="block-heading">
+              <span>2.3</span>
+              <h3>生产环境真正拉开差距的地方</h3>
+            </div>
+            <div class="reliability-grid">
+              <div>
+                <span class="mini-index">A</span>
+                <h4>超时与重试</h4>
+                <p>为网络和模型请求设置有限超时。只对临时错误做指数退避，并加入随机抖动，避免请求风暴。</p>
+              </div>
+              <div>
+                <span class="mini-index">B</span>
+                <h4>幂等与去重</h4>
+                <p>支付、发信、创建任务等有副作用的操作不能因重试重复执行。让业务层拥有幂等键。</p>
+              </div>
+              <div>
+                <span class="mini-index">C</span>
+                <h4>可观测性</h4>
+                <p>记录请求 ID、模型、延迟、token、错误类型与重试次数，但不记录明文密钥和敏感输入。</p>
+              </div>
+              <div>
+                <span class="mini-index">D</span>
+                <h4>成本与降级</h4>
+                <p>建立输入长度、输出长度和并发上限。模型不可用时退回缓存、规则系统或明确的人工路径。</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>现象</th><th>先检查</th><th>常见处理</th></tr></thead>
+                <tbody>
+                  <tr><td>401 / 403</td><td>密钥、项目权限、请求头</td><td>修正服务端鉴权；不要把密钥下发到浏览器</td></tr>
+                  <tr><td>404</td><td>Base URL、路径、模型名</td><td>恢复官方或正确的兼容端点，核对模型标识</td></tr>
+                  <tr><td>429</td><td>限流、配额、并发</td><td>退避重试、排队、降低并发并提示预算</td></tr>
+                  <tr><td>5xx</td><td>服务端临时故障</td><td>有限重试并准备降级路径</td></tr>
+                  <tr><td>输出不稳定</td><td>提示、示例、结构化输出</td><td>收紧格式约束，加入自动校验与重试</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="article-block reveal" id="api-safety">
+            <div class="block-heading">
+              <span>2.4</span>
+              <h3>密钥安全是不可妥协的底线</h3>
+            </div>
+            <ul class="check-list">
+              <li><span></span>API Key 只放在服务端环境变量或密钥管理服务中。</li>
+              <li><span></span>浏览器、移动端、公开仓库和日志里都不能出现真实密钥。</li>
+              <li><span></span>为不同项目和用途使用独立密钥，便于限额、轮换和撤销。</li>
+              <li><span></span>如果使用兼容接口或第三方供应商，注意其数据处理、留存和合规条款。</li>
+              <li><span></span>模型输出必须视为不可信输入，尤其用于执行 SQL、Shell、HTML 或文件操作前。</li>
+              <li><span></span>发布前检查 <code>.gitignore</code>，并扫描历史记录中是否误提交过凭证。</li>
+            </ul>
+            <div class="callout callout-danger">
+              <span class="callout-tag">INCIDENT</span>
+              <p>密钥一旦进入公开提交历史，删除当前文件并不够。应立即在提供方撤销并重新生成，再评估是否需要清理历史与审计用量。</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <article class="guide-section" id="ccswitch">
+      <div class="guide-shell">
+        <aside class="guide-rail reveal">
+          <p class="eyebrow">04 / CC SWITCH</p>
+          <div class="rail-sticky">
+            <span class="rail-number">03</span>
+            <h2>CC Switch</h2>
+            <p>把多个 AI 编程客户端的供应商配置集中管理。核心价值是减少改文件，而不是绕过官方账号体系。</p>
+            <nav class="toc" aria-label="CC Switch 小节导航">
+              <a href="#ccswitch-what">它解决什么</a>
+              <a href="#ccswitch-start">上手步骤</a>
+              <a href="#ccswitch-modes">三种模式</a>
+              <a href="#ccswitch-gotchas">边界与排错</a>
+            </nav>
+          </div>
+        </aside>
+
+        <div class="guide-content">
+          <header class="article-head reveal">
+            <div>
+              <span class="article-label">PROVIDER MANAGEMENT</span>
+              <h2>配置可以切换，<br>边界不能模糊。</h2>
+            </div>
+            <div class="article-meta">
+              <span>阅读约 8 分钟</span>
+              <span>适合：使用多个模型供应商或客户端</span>
+            </div>
+          </header>
+
+          <section class="article-block reveal" id="ccswitch-what">
+            <div class="block-heading">
+              <span>3.1</span>
+              <h3>它解决的是“配置管理摩擦”</h3>
+            </div>
+            <p><strong>CC Switch</strong> 是开源的跨平台桌面管理工具，官方仓库为 <a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noreferrer">farion1231/cc-switch</a>，官网为 <a href="https://ccswitch.io" target="_blank" rel="noreferrer">ccswitch.io</a>。它支持集中管理 Claude Code、Codex、Gemini CLI 等工具的供应商、MCP、技能、提示词和项目配置。</p>
+            <div class="before-after">
+              <div>
+                <span class="compare-label">之前</span>
+                <h4>手工维护多个配置文件</h4>
+                <ul><li>切供应商要改 endpoint、key、model</li><li>JSON / TOML / YAML 格式容易出错</li><li>项目配置与账号认证混在一起</li></ul>
+              </div>
+              <div class="compare-arrow" aria-hidden="true">→</div>
+              <div>
+                <span class="compare-label">之后</span>
+                <h4>档案化保存，一键切换</h4>
+                <ul><li>供应商成为可复用配置卡片</li><li>可保存整个项目组合</li><li>直连、路由和聚合分区管理</li></ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="article-block reveal" id="ccswitch-start">
+            <div class="block-heading">
+              <span>3.2</span>
+              <h3>第一次上手：安装到安全切换</h3>
+            </div>
+            <ol class="timeline">
+              <li>
+                <span>01</span>
+                <div><h4>从官方 Releases 安装</h4><p>Windows 下载 <code>.msi</code> 或 Portable ZIP；macOS 可使用 <code>brew install --cask cc-switch</code>，也可从 Releases 下载。不要把第三方转载包当作官方发布。</p></div>
+              </li>
+              <li>
+                <span>02</span>
+                <div><h4>先备份已有配置</h4><p>记录当前可用的 Codex 或 Claude Code 登录方式、endpoint、模型与项目规则。确认能回到原来的可用状态。</p></div>
+              </li>
+              <li>
+                <span>03</span>
+                <div><h4>让应用导入现有配置</h4><p>首次启动时，CC Switch 会尝试把已有配置导入为 <code>default</code>，并保留官方供应商入口。检查导入结果是否符合预期。</p></div>
+              </li>
+              <li>
+                <span>04</span>
+                <div><h4>填写供应商档案</h4><p>为每个供应商准备 Base URL、密钥、模型名和协议类型。名称里写清用途，例如“项目 A · 官方”“测试 · 兼容接口”。</p></div>
+              </li>
+              <li>
+                <span>05</span>
+                <div><h4>执行一条健康检查</h4><p>切换后发起最小请求，确认鉴权、模型和协议全部正确。Codex 切换后通常需要重启终端、桌面应用或守护进程，后续请求才会读取新配置。</p></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="article-block reveal" id="ccswitch-modes">
+            <div class="block-heading">
+              <span>3.3</span>
+              <h3>Direct、Routing、Aggregation 不要混为一谈</h3>
+            </div>
+            <div class="mode-cards">
+              <div>
+                <span class="mode-tag">DIRECT</span>
+                <h4>直连</h4>
+                <p>客户端直接访问供应商端点。配置最直观，适合官方服务已是客户端原生协议的情况。</p>
+                <small>关注：endpoint、key、model</small>
+              </div>
+              <div>
+                <span class="mode-tag">ROUTING</span>
+                <h4>本地路由</h4>
+                <p>请求先经过本地服务做协议转换或故障转移。配置文件会改写成本地地址和 <code>PROXY_MANAGED</code> 占位密钥。</p>
+                <small>关注：协议格式、端口、路由状态</small>
+              </div>
+              <div>
+                <span class="mode-tag">AGGREGATION</span>
+                <h4>模型聚合</h4>
+                <p>把多个供应商的模型放进同一模型列表。模型名变更后，Codex 往往需要完整重启才能看到新列表。</p>
+                <small>关注：默认供应商、模型映射、重启</small>
+              </div>
+            </div>
+            <div class="callout callout-warn">
+              <span class="callout-tag">容易踩坑</span>
+              <p>“保存配置”不等于“已经生效”。切换后先确认当前模式，再重启对应客户端，最后用最小请求验证。出现 404 / 405 时，优先检查供应商协议与 Base URL。</p>
+            </div>
+          </section>
+
+          <section class="article-block reveal" id="ccswitch-gotchas">
+            <div class="block-heading">
+              <span>3.4</span>
+              <h3>四个必须记住的边界</h3>
+            </div>
+            <div class="faq-list">
+              <details open>
+                <summary>切换会不会改掉我的插件、权限和 MCP？</summary>
+                <p>按官方说明，普通供应商切换主要替换 endpoint、密钥、模型名和协议等关键字段，插件、Hooks、权限与自行添加的环境变量应保留。但升级或复杂改动前仍应备份配置。</p>
+              </details>
+              <details>
+                <summary>为什么 Codex 已经切换却没生效？</summary>
+                <p>Codex 常在启动时读取模型列表和配置。切换模型、进入或退出聚合模式后，应完整重启 CLI、桌面应用或相关守护进程；只关闭窗口不一定足够。</p>
+              </details>
+              <details>
+                <summary>官方账号能一直走本地路由吗？</summary>
+                <p>不能一概而论。官方订阅通常仍使用客户端自己的登录流程，路由模式也有供应商与客户端限制。应按当前官方说明判断，并遵守供应商服务条款。</p>
+              </details>
+              <details>
+                <summary>用 CC Switch 配置第三方供应商安全吗？</summary>
+                <p>工具本身降低配置管理成本，但不会替你审核供应商。密钥会落入配置或本地路由体系，必须确认数据流向、隐私策略、可靠性和合规要求。</p>
+              </details>
+            </div>
+            <p class="source-note">本页依据 CC Switch 官方 README 与项目 FAQ 整理，功能可能随版本更新。安装前以 <a href="https://github.com/farion1231/cc-switch" target="_blank" rel="noreferrer">官方仓库</a> 当前说明为准。</p>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <article class="guide-section workflow-section" id="workflow">
+      <div class="guide-shell">
+        <aside class="guide-rail reveal">
+          <p class="eyebrow">05 / WORKFLOW</p>
+          <div class="rail-sticky">
+            <span class="rail-number">04</span>
+            <h2>Workflow</h2>
+            <p>让 AI 进入真实流程的关键，不是更长的提示词，而是可以验证、可以回滚、可以复用的闭环。</p>
+            <nav class="toc" aria-label="工作流小节导航">
+              <a href="#workflow-loop">最小闭环</a>
+              <a href="#workflow-standards">质量标准</a>
+              <a href="#workflow-deploy">从页面到发布</a>
+              <a href="#workflow-debug">排错顺序</a>
+            </nav>
+          </div>
+        </aside>
+
+        <div class="guide-content">
+          <header class="article-head reveal">
+            <div>
+              <span class="article-label">SHIP WITH CONFIDENCE</span>
+              <h2>不是生成更多，<br>而是更快得到可信结果。</h2>
+            </div>
+            <div class="article-meta">
+              <span>阅读约 9 分钟</span>
+              <span>适合：希望把试验变成产品的团队</span>
+            </div>
+          </header>
+
+          <section class="article-block reveal" id="workflow-loop">
+            <div class="block-heading">
+              <span>4.1</span>
+              <h3>最小闭环：一件事，四道证据</h3>
+            </div>
+            <div class="loop">
+              <div><span>输入</span><strong>任务契约</strong><small>目标 · 边界 · 验收</small></div>
+              <b aria-hidden="true">→</b>
+              <div><span>执行</span><strong>最小改动</strong><small>小步 · 可审阅 · 可回滚</small></div>
+              <b aria-hidden="true">→</b>
+              <div><span>证据</span><strong>真实输出</strong><small>测试 · 构建 · 截图</small></div>
+              <b aria-hidden="true">→</b>
+              <div><span>沉淀</span><strong>规则或脚本</strong><small>减少下一次重复劳动</small></div>
+            </div>
+            <p>“完成了”不是一句自我评价，而是一组可以被复核的证据。对网页至少看趋势与控制台；对 API 至少看状态码与样例；对部署至少看线上 URL 与日志。</p>
+          </section>
+
+          <section class="article-block reveal" id="workflow-standards">
+            <div class="block-heading">
+              <span>4.2</span>
+              <h3>交付前的质量门禁</h3>
+            </div>
+            <div class="quality-grid">
+              <label><input type="checkbox"><span></span><b>任务</b><small>验收标准逐条满足</small></label>
+              <label><input type="checkbox"><span></span><b>代码</b><small>diff 可读，异常处理完整</small></label>
+              <label><input type="checkbox"><span></span><b>测试</b><small>相关测试和构建通过</small></label>
+              <label><input type="checkbox"><span></span><b>安全</b><small>无密钥、无明文敏感数据</small></label>
+              <label><input type="checkbox"><span></span><b>可访问性</b><small>键盘、对比度、语义正确</small></label>
+              <label><input type="checkbox"><span></span><b>发布</b><small>线上可用，回滚路径明确</small></label>
+            </div>
+            <div class="callout callout-key">
+              <span class="callout-tag">RULE OF THUMB</span>
+              <p>如果无法快速说明“怎么知道它成功了”，任务就还没有定义清楚。</p>
+            </div>
+          </section>
+
+          <section class="article-block reveal" id="workflow-deploy">
+            <div class="block-heading">
+              <span>4.3</span>
+              <h3>这个网站本身的发布方式</h3>
+            </div>
+            <div class="code-card" data-label="GITHUB PAGES">
+              <div class="code-head"><span>无需构建的静态站点</span><button class="copy-button" type="button" data-copy>复制</button></div>
+              <pre><code># 通用发布流程（已安装 Git 时）
+git init
+git add .
+git commit -m "feat: launch applicableai.notes"
+git branch -M main
+git remote add origin https://github.com/YOUR_NAME/applicableai.notes.git
+git push -u origin main
+
+# 然后在 GitHub 仓库中：
+# Settings → Pages → Build and deployment
+# Source: Deploy from a branch
+# Branch: main / root</code></pre>
+            </div>
+            <div class="publish-checklist">
+              <div><span>01</span><p><strong>静态优先</strong>：本站不需要服务器，HTML/CSS/JS 直接由 Pages 托管。</p></div>
+              <div><span>02</span><p><strong>自定义域名</strong>：在 DNS 添加 GitHub Pages 记录，再在仓库 Pages 设置中填写域名。</p></div>
+              <div><span>03</span><p><strong>HTTPS</strong>：DNS 生效后启用 Enforce HTTPS；DNS 未配置前保留默认 Pages 地址。</p></div>
+              <div><span>04</span><p><strong>更新</strong>：每次向 <code>main</code> 分支推送都会重新发布。</p></div>
+            </div>
+          </section>
+
+          <section class="article-block reveal" id="workflow-debug">
+            <div class="block-heading">
+              <span>4.4</span>
+              <h3>排错时，先缩小问题，而不是增加猜测</h3>
+            </div>
+            <div class="debug-steps">
+              <div><span>1</span><p><strong>复现</strong>：能否用固定步骤稳定重现？</p></div>
+              <div><span>2</span><p><strong>定位</strong>：问题在网络、鉴权、配置、代码还是数据？</p></div>
+              <div><span>3</span><p><strong>最小化</strong>：删到只剩一条请求或一个页面。</p></div>
+              <div><span>4</span><p><strong>验证</strong>：修复后重跑同一路径，不只看旁证。</p></div>
+              <div><span>5</span><p><strong>记录</strong>：把根因和防复发措施写入知识库。</p></div>
+            </div>
+            <div class="callout callout-warn">
+              <span class="callout-tag">DON'T GUESS</span>
+              <p>不要用修改多个变量来“碰运气”。一次只改一个变量，才能知道到底是什么起作用。</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+
+    <section class="section source-section" id="sources">
+      <div class="section-heading reveal">
+        <p class="eyebrow">06 / SOURCE SHELF</p>
+        <h2>好内容来自可追溯的来源</h2>
+        <p>工具更新很快，建议优先阅读官方文档与项目仓库。下面是本站最重要的参考入口。</p>
+      </div>
+      <div class="source-grid">
+        <a class="source-card reveal" href="https://developers.openai.com/codex/" target="_blank" rel="noreferrer">
+          <span>OPENAI</span><h3>Codex Documentation</h3><p>Codex 的产品面、命令、配置与工作方式。</p><b>打开官方文档 ↗</b>
+        </a>
+        <a class="source-card reveal" href="https://developers.openai.com/api/docs/guides/" target="_blank" rel="noreferrer">
+          <span>OPENAI</span><h3>API Guides</h3><p>Responses API、工具调用、结构化输出与工程实践。</p><b>打开官方文档 ↗</b>
+        </a>
+        <a class="source-card reveal" href="https://github.com/farion1231/cc-switch" target="_blank" rel="noreferrer">
+          <span>OPEN SOURCE</span><h3>CC Switch</h3><p>官方仓库、安装包、使用手册与最新功能。</p><b>打开 GitHub ↗</b>
+        </a>
+        <a class="source-card reveal" href="https://ccswitch.io" target="_blank" rel="noreferrer">
+          <span>CC SWITCH</span><h3>Official Website</h3><p>项目官网与下载入口。</p><b>打开官网 ↗</b>
+        </a>
+      </div>
+    </section>
+
+    <section class="closing reveal">
+      <p>GOOD NOTES SHOULD CHANGE WHAT YOU DO NEXT.</p>
+      <h2>读完不是终点。<br>下一次动手，才是。</h2>
+      <div>
+        <a class="button button-light" href="#map">回到学习地图</a>
+        <button class="text-button" type="button" data-search-open>搜索一个知识点 <span>↗</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">a<span>i</span></span>
+        <span>applicableai<span class="brand-dot">.notes</span></span>
+      </a>
+      <p>一份持续生长的 AI 应用手册。<br>强调可操作、可验证、可复用。</p>
+      <div class="footer-links">
+        <a href="#codex">Codex</a>
+        <a href="#api">API</a>
+        <a href="#ccswitch">CC Switch</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> applicableai.notes</span>
+      <span>内容仅用于学习；产品与价格以官方信息为准。</span>
+      <button class="back-to-top" type="button" data-back-to-top>回到顶部 ↑</button>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" data-search-dialog aria-label="搜索知识库">
+    <div class="search-box">
+      <div class="search-input-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input type="search" placeholder="搜索 Codex、API、CC Switch…" aria-label="搜索关键词" autocomplete="off" data-search-input>
+        <button type="button" aria-label="关闭搜索" data-search-close>ESC</button>
+      </div>
+      <div class="search-hint" data-search-hint>输入关键词开始搜索，例如“密钥”“重启”“路由”。</div>
+      <div class="search-results" data-search-results></div>
+      <div class="search-footer"><span>↑↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span></div>
+    </div>
+  </dialog>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
