@@ -7,6 +7,11 @@
 - CC Switch 的安装、供应商切换、直连 / 路由 / 聚合与常见问题
 - 从任务简报、质量门禁到 GitHub Pages 发布的工程化工作流
 
+## 在线访问
+
+- 网站：<https://283030058.github.io/applicableai.notes/>
+- 仓库：<https://github.com/283030058/applicableai.notes>
+
 ## 本地预览
 
 站点没有构建步骤，可以直接打开 `index.html`，或在项目目录运行任意静态文件服务器：
